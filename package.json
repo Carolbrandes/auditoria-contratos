@@ -1,0 +1,38 @@
+{
+  "name": "contract-audit-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Tracks A e B — plataforma de auditoria contratual multi-tenant (Next.js + NestJS)",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "db:setup": "node scripts/setup-db.mjs",
+    "db:ensure": "node scripts/ensure-db.mjs",
+    "db:ingest": "node scripts/ingest-origin.mjs",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down",
+    "docker:db": "docker compose up db",
+    "dev": "npm run db:ensure && npm run dev:apps",
+    "dev:apps": "concurrently -n api,web -c cyan,magenta \"npm run start:dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "dev:api": "npm run start:dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "lint": "npm run lint -w apps/api && npm run lint -w apps/web",
+    "test:unit": "npm run test:unit -w apps/api && npm run test:unit -w apps/web",
+    "test:jest": "npm run test:jest -w apps/api",
+    "test:e2e:api": "npm run test:e2e -w apps/api",
+    "test:e2e:web": "npm run test:e2e -w apps/web",
+    "test:e2e": "npm run test:e2e:api && npm run test:e2e:web",
+    "test": "npm run test:unit && npm run test:jest && npm run test:e2e"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "dotenv": "^16.6.1",
+    "pg": "^8.16.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

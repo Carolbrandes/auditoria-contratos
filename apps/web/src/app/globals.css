@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: #050b16;
+  color: #e8f1ff;
+  font-family: var(--font-sans), Inter, system-ui, sans-serif;
+  background-image:
+    linear-gradient(rgba(120, 180, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 180, 255, 0.18) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), 'Chakra Petch', sans-serif;
+}
+
+code,
+.font-mono {
+  font-family: var(--font-mono), 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+input,
+select,
+textarea {
+  background: #050b16;
+  color: #e8f1ff;
+}
+
+select option {
+  background: #0e2038;
+  color: #e8f1ff;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #e8f1ff;
+  box-shadow: 0 0 0 1000px #050b16 inset;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3.5rem;
+  z-index: 60;
+  background: #7de23e;
+  color: #05230a;
+  padding: 0.5rem 0.75rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid #7de23e;
+  outline-offset: 2px;
+}
+
+dialog {
+  margin: auto;
+}
+
+dialog:not([open]) {
+  display: none;
+}
+
+dialog::backdrop {
+  background: rgb(5 11 22 / 0.72);
+}
+
+.timeline-rail {
+  background-image: linear-gradient(rgba(120, 180, 255, 0.32), rgba(120, 180, 255, 0.32));
+  background-size: 2px 100%;
+  background-repeat: no-repeat;
+  background-position: 11px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
