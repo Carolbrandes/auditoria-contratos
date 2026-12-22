@@ -86,4 +86,23 @@ describe('env fail-closed', () => {
       Object.assign(process.env, backup);
     }
   });
+
+  it('usa PORT quando API_PORT não está definido', () => {
+    const backup = { ...process.env };
+    try {
+      process.env.NODE_ENV = 'production';
+      process.env.JWT_SECRET = 'x'.repeat(32);
+      process.env.AUDIT_LOG_HMAC_KEY = 'y'.repeat(32);
+      process.env.ALLOWED_ORIGINS = 'https://cockpit.example';
+      process.env.DATABASE_URL = 'postgresql://localhost/contract_audit';
+      delete process.env.API_PORT;
+      process.env.PORT = '10000';
+      expect(loadEnv().apiPort).toBe(10000);
+    } finally {
+      for (const key of Object.keys(process.env)) {
+        delete process.env[key];
+      }
+      Object.assign(process.env, backup);
+    }
+  });
 });

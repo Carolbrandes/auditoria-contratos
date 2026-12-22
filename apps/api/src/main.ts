@@ -54,7 +54,7 @@ async function bootstrap() {
   );
   app.useGlobalFilters(new SafeExceptionFilter());
 
-  await app.listen(env.apiPort);
+  await app.listen(env.apiPort, '0.0.0.0');
 }
 
 bootstrap();

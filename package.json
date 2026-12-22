@@ -19,6 +19,7 @@
     "dev:api": "npm run start:dev -w apps/api",
     "dev:web": "npm run dev -w apps/web",
     "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "start:api": "npm run db:ensure && npm run start:prod -w apps/api",
     "lint": "npm run lint -w apps/api && npm run lint -w apps/web",
     "test:unit": "npm run test:unit -w apps/api && npm run test:unit -w apps/web",
     "test:jest": "npm run test:jest -w apps/api",

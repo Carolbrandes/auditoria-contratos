@@ -64,6 +64,10 @@ function parseStrictTrue(raw: string | undefined): boolean {
 function parsePositiveInt(name: string, fallback: number, max?: number): number {
   const raw = process.env[name];
   const source = raw === undefined || raw.trim() === '' ? String(fallback) : raw.trim();
+  return parsePositiveIntValue(name, source, max);
+}
+
+function parsePositiveIntValue(name: string, source: string, max?: number): number {
   if (!/^[1-9]\d*$/.test(source)) {
     throw new Error(`${name} deve ser um inteiro positivo finito`);
   }
@@ -75,6 +79,22 @@ function parsePositiveInt(name: string, fallback: number, max?: number): number 
     throw new Error(`${name} excede o máximo permitido (${max})`);
   }
   return value;
+}
+
+/**
+ * Local usa API_PORT. No Render a porta pública chega em PORT.
+ * API_PORT ganha se as duas existirem, para o Compose continuar previsível.
+ */
+function resolveListenPort(): number {
+  const apiPort = process.env.API_PORT?.trim();
+  if (apiPort) {
+    return parsePositiveIntValue('API_PORT', apiPort, 65535);
+  }
+  const port = process.env.PORT?.trim();
+  if (port) {
+    return parsePositiveIntValue('PORT', port, 65535);
+  }
+  return 3001;
 }
 
 function parseOrigins(raw: string): string[] {
@@ -138,7 +158,7 @@ export function loadEnv(): AppEnv {
 
   return {
     nodeEnv,
-    apiPort: parsePositiveInt('API_PORT', 3001, 65535),
+    apiPort: resolveListenPort(),
     allowedOrigins: parseOrigins(required('ALLOWED_ORIGINS')),
     databaseUrl: required('DATABASE_URL'),
     dbSsl: parseStrictTrue(process.env.DB_SSL),
