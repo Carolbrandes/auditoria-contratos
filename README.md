@@ -2,25 +2,31 @@
 
 ## Como executar e iniciar o projeto
 
-Pré-requisito: Docker e Docker Compose.
+Pré-requisitos: Node.js 20+ e PostgreSQL em `localhost:5432`.
 
-1. Copie o exemplo de ambiente:
+1. Crie o banco, se ainda não existir:
+
+```bash
+createdb contract_audit
+```
+
+2. Copie o exemplo de ambiente:
 
 ```bash
 cp .env.example .env
 ```
 
-2. No `.env`, ajuste no mínimo `JWT_SECRET` e `AUDIT_LOG_HMAC_KEY` com 32 caracteres ou mais. Mantenha `NODE_ENV=development`.
+3. No `.env`, ajuste no mínimo `JWT_SECRET` e `AUDIT_LOG_HMAC_KEY` com 32 caracteres ou mais. Mantenha `NODE_ENV=development`. Se o usuário ou a senha do Postgres local forem outros, ajuste `DATABASE_URL`.
 
-3. Suba banco, API e cockpit:
+4. Instale as dependências, prepare o banco e suba API e cockpit:
 
 ```bash
-npm run docker:up
+npm install
+npm run db:setup
+npm run dev:apps
 ```
 
-4. Abra o cockpit em [http://localhost:3000](http://localhost:3000). A API fica em [http://localhost:3001](http://localhost:3001) e a saúde em [http://localhost:3001/health](http://localhost:3001/health).
-
-O passo a passo completo, inclusive o modo sem Docker, está mais abaixo.
+5. Abra o cockpit em [http://localhost:3000](http://localhost:3000). A API fica em [http://localhost:3001](http://localhost:3001) e a saúde em [http://localhost:3001/health](http://localhost:3001/health).
 
 ## Usuários da demo
 
@@ -94,10 +100,9 @@ PostgreSQL
 
 **Banco e scripts**
 
-- PostgreSQL 16 no Docker
+- PostgreSQL 16
 - `db/schema.sql`, `db/seed.sql`
 - `scripts/setup-db.mjs`, `scripts/ensure-db.mjs`, `scripts/ingest-origin.mjs`
-- `docker-compose.yml`, `apps/api/Dockerfile`, `apps/web/Dockerfile`
 
 **Testes**
 
@@ -107,12 +112,14 @@ PostgreSQL
 
 ## Pré-requisitos
 
-- Docker e Docker Compose
-- Node.js 20+ (para as suítes automatizadas e para o modo local sem container da API/cockpit)
+- Node.js 20+
+- PostgreSQL 16 em `localhost:5432`
 
-## Como subir com Docker
+## Como subir o projeto
 
-1. Copie o exemplo de ambiente e preencha os segredos:
+O PostgreSQL precisa estar no ar. Crie o banco `contract_audit` se ele ainda não existir.
+
+1. Copie o exemplo de ambiente:
 
 ```bash
 cp .env.example .env
@@ -123,64 +130,12 @@ cp .env.example .env
 - `NODE_ENV` — `development`, `test` ou `production` (obrigatório, sem valor padrão)
 - `JWT_SECRET` — 32+ caracteres
 - `AUDIT_LOG_HMAC_KEY` — 32+ caracteres
+- `DATABASE_URL` — `postgresql://postgres:postgres@localhost:5432/contract_audit`
 - `ALLOWED_ORIGINS` — origem do cockpit, por exemplo `http://localhost:3000`
 
 `AUTH_DEV_BYPASS` vem `false` no `.env.example`. Ligue `true` só no `.env` local. O bypass só funciona com `NODE_ENV=development` e o valor exato `true`.
 
-No Compose, a API fala com o Postgres pelo host `db`. O navegador continua chamando a API em `http://localhost:3001`.
-
-3. Suba banco, API e cockpit:
-
-```bash
-npm run docker:up
-```
-
-Ou:
-
-```bash
-docker compose up --build
-```
-
-- Cockpit: [http://localhost:3000](http://localhost:3000)
-- API: [http://localhost:3001](http://localhost:3001)
-- Saúde da API: [http://localhost:3001/health](http://localhost:3001/health)
-- Postgres: `localhost:5432`, banco `contract_audit`, usuário `postgres`, senha `postgres`
-
-Na primeira subida a API espera o banco, aplica o schema e o seed se a origem estiver vazia. O volume `pgdata` guarda os dados. `docker compose down` para os containers e mantém o volume. `docker compose down -v` apaga também o banco.
-
-Se a porta 5432, 3000 ou 3001 já estiver em uso, pare o processo local ou suba com outras portas:
-
-```bash
-POSTGRES_PORT=5433 API_PORT=3011 WEB_PORT=3010 docker compose up --build
-```
-
-Nesse caso ajuste `NEXT_PUBLIC_API_URL` e `ALLOWED_ORIGINS` para as portas escolhidas.
-
-### Só o banco no Docker
-
-Para desenvolver a API e o cockpit com `npm`, suba apenas o Postgres:
-
-```bash
-npm run docker:db
-```
-
-Mantenha no `.env`:
-
-```
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/contract_audit
-```
-
-Depois:
-
-```bash
-npm install
-npm run db:ensure
-npm run dev:apps
-```
-
-## Como subir sem Docker na API e no cockpit
-
-Este modo pede um PostgreSQL já disponível em `localhost:5432`.
+3. Instale, prepare o banco e suba as duas aplicações:
 
 ```bash
 npm install
@@ -188,7 +143,12 @@ npm run db:setup
 npm run dev:apps
 ```
 
-`npm run db:setup` recria o seed da demo. `npm run dev` roda `db:ensure` e depois sobe as duas aplicações.
+- Cockpit: [http://localhost:3000](http://localhost:3000)
+- API: [http://localhost:3001](http://localhost:3001)
+- Saúde da API: [http://localhost:3001/health](http://localhost:3001/health)
+- Postgres: `localhost:5432`, banco `contract_audit`
+
+`npm run db:setup` recria o seed da demo. `npm run dev` roda `db:ensure` e depois sobe as duas aplicações. Nas próximas vezes, se o banco já estiver pronto, basta `npm run dev:apps`.
 
 ### Scripts do banco
 
@@ -197,11 +157,8 @@ npm run dev:apps
 | `npm run db:setup` | Recria schema, seed da demo e consolidação. Apaga decisões e cadastros locais. |
 | `npm run db:ensure` | Cria o schema se faltar. Só semeia se a origem estiver vazia. Só consolida se ainda não houver versão de origem. |
 | `npm run db:ingest` | Relê `tb_contratos_mestre` e regrava só as versões com `fl_origem = true`. Contrato cadastrado no cockpit permanece. |
-| `npm run docker:up` | Sobe Postgres, API e cockpit com Docker Compose. |
-| `npm run docker:db` | Sobe só o Postgres. |
-| `npm run docker:down` | Para os containers e mantém o volume do banco. |
 
-Use `db:setup` para voltar a demo ao estado inicial. Use `db:ensure` nas subidas seguintes, inclusive quando o servidor dorme e volta: o seed não pode apagar o que foi cadastrado, alterado ou excluído.
+Use `db:setup` para voltar a demo ao estado inicial. Use `db:ensure` nas subidas seguintes: o seed não apaga o que foi cadastrado, alterado ou excluído.
 
 ### Outros comandos
 
