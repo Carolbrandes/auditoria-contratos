@@ -1,5 +1,41 @@
 # Plataforma de auditoria contratual
 
+## Como executar e iniciar o projeto
+
+Pré-requisito: Docker e Docker Compose.
+
+1. Copie o exemplo de ambiente:
+
+```bash
+cp .env.example .env
+```
+
+2. No `.env`, ajuste no mínimo `JWT_SECRET` e `AUDIT_LOG_HMAC_KEY` com 32 caracteres ou mais. Mantenha `NODE_ENV=development`.
+
+3. Suba banco, API e cockpit:
+
+```bash
+npm run docker:up
+```
+
+4. Abra o cockpit em [http://localhost:3000](http://localhost:3000). A API fica em [http://localhost:3001](http://localhost:3001) e a saúde em [http://localhost:3001/health](http://localhost:3001/health).
+
+O passo a passo completo, inclusive o modo sem Docker, está mais abaixo.
+
+## Usuários da demo
+
+Senha de todos: `Auditor@123`
+
+| E-mail | Nome | Papel | Regional | O que vê |
+| --- | --- | --- | --- | --- |
+| `auditor.sudeste@audit.local` | Ana Auditora | AUDITOR | SUDESTE | Contratos e exceções SUDESTE |
+| `auditor.sul@audit.local` | Bruno Auditor | AUDITOR | SUL | Só `CTR-SU-1102` |
+| `supervisor.sudeste@audit.local` | Carla Supervisora | SUPERVISOR | SUDESTE | Mesma fila SUDESTE |
+
+A tela de login já vem preenchida com o auditor SUDESTE.
+
+O auditor SUDESTE não enxerga `CTR-SU-1102`. Se tentar abrir esse contrato autenticado, a API devolve **403**. Contrato inexistente devolve **404**. Sem token válido, **401**.
+
 Cockpit full stack para auditoria de contratos por regional. O auditor entra, vê a fila de exceções da própria regional, abre o contrato, confere o cálculo e decide: aprovar ou rejeitar.
 
 A tela não calcula dinheiro e não escolhe regional. Quem faz isso é a API.
@@ -178,20 +214,6 @@ npm run test           # unitários + Jest + e2e
 npm run build
 npm run lint
 ```
-
-## Usuários da demo
-
-Senha de todos: `Auditor@123`
-
-| E-mail | Nome | Papel | Regional | O que vê |
-| --- | --- | --- | --- | --- |
-| `auditor.sudeste@audit.local` | Ana Auditora | AUDITOR | SUDESTE | Contratos e exceções SUDESTE |
-| `auditor.sul@audit.local` | Bruno Auditor | AUDITOR | SUL | Só `CTR-SU-1102` |
-| `supervisor.sudeste@audit.local` | Carla Supervisora | SUPERVISOR | SUDESTE | Mesma fila SUDESTE |
-
-A tela de login já vem preenchida com o auditor SUDESTE.
-
-O auditor SUDESTE não enxerga `CTR-SU-1102`. Se tentar abrir esse contrato autenticado, a API devolve **403**. Contrato inexistente devolve **404**. Sem token válido, **401**.
 
 ## Contratos e casos da demo
 
