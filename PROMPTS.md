@@ -11,18 +11,18 @@ Cada etapa tem quatro partes:
 
 ---
 
-## 1. Fazer só a Track B
+## 1. Cockpit, BFF e isolamento regional
 
-**Pedido:** montar a API NestJS e o cockpit Next.js. Sem o documento grande de GCP/FinOps e sem uma suíte enorme de concorrência.
+**Pedido:** montar a API NestJS e o cockpit Next.js, com fila de auditoria, BFF e isolamento por regional.
 
-**Por quê:** o enunciado da Track B pedia o cockpit de auditoria, o BFF e o isolamento por regional. A Track A vinha depois, se fizesse sentido.
+**Por quê:** o auditor precisa ver só a própria regional. A tela não calcula dinheiro e não escolhe tenant.
 
 **O que mudou:**
 
 - A API sobe em `:3001` e o cockpit em `:3000`.
 - O banco local passou a subir com Docker.
 - Entrou o seed SQL e o comando `npm run db:setup`.
-- As cinco tabelas de origem usam os nomes e as colunas do enunciado: contratos, LPU, medições, faturas e anexos GED.
+- As cinco tabelas de origem usam os nomes e as colunas do sistema legado: contratos, LPU, medições, faturas e anexos GED.
 
 **Como conferir:** `GET /health` responde `{ "status": "ok" }`. O login de `auditor.sudeste@audit.local` abre a lista de exceções.
 
@@ -255,11 +255,11 @@ Cada etapa tem quatro partes:
 
 ---
 
-## 15. Tabelas de origem do enunciado
+## 15. Tabelas de origem somente leitura
 
-**Pedido:** seguir o teste. As tabelas de origem são somente leitura e usam o dicionário informado, com datas `DD/MM/YYYY`.
+**Pedido:** as tabelas de origem são somente leitura e usam o dicionário do sistema legado, com datas `DD/MM/YYYY`.
 
-**Por quê:** o enunciado trata a origem como sistema legado. O BFF lê e consolida; não reescreve medição, fatura nem LPU.
+**Por quê:** a origem é um sistema legado. O BFF lê e consolida; não reescreve medição, fatura nem LPU.
 
 **O que mudou:**
 
@@ -294,11 +294,11 @@ Cada etapa tem quatro partes:
 
 ---
 
-## 17. Track A
+## 17. Saldo, categoria e extração de GED
 
-**Pedido:** fazer também a Track A, como diferencial.
+**Pedido:** acrescentar saldo auditável, motor por categoria, extração de GED com aprovação humana, suíte Jest e `ARCHITECTURE.md`.
 
-**Por quê:** a Track A pedia saldo auditável, motor por categoria, extração de GED com aprovação humana, Jest e `ARCHITECTURE.md`.
+**Por quê:** o auditor precisa ver o teto restante, o alerta da categoria e os fatos do anexo antes de decidir. A extração só vale depois da aprovação humana.
 
 **O que mudou:**
 

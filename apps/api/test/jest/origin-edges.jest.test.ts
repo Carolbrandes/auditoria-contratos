@@ -4,7 +4,7 @@ import { mergeGedExtraction, parseGedText } from '../../src/extraction/ged-parse
 
 const calc = new CalculationService();
 
-describe('Track A — bordas da origem', () => {
+describe('Bordas da origem', () => {
   it('reajuste retroativo: abril usa 85 e agosto usa 92,50 mesmo com fim nulo', () => {
     const lpu = [
       {

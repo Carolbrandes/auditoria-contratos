@@ -35,7 +35,7 @@ export default function LoginPage() {
 
   return (
     <main id="conteudo" className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-volt">Track B · BFF multi-tenant</p>
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-volt">BFF multi-tenant</p>
       <h1 className="mt-3 font-display text-4xl">Cockpit de auditoria</h1>
       <p className="mt-3 text-sm leading-6 text-ink/70">
         A regional do auditor vem do token. O cliente não escolhe tenant.

@@ -1,4 +1,4 @@
--- Seed da origem no dicionário do enunciado. Datas em DD/MM/YYYY.
+-- Seed da origem no dicionário do sistema legado. Datas em DD/MM/YYYY.
 -- db:setup trunca e recria. db:ensure só chega aqui se a origem estiver vazia.
 -- A consolidação (scripts/ingest-origin.mjs) monta as versões depois deste arquivo.
 

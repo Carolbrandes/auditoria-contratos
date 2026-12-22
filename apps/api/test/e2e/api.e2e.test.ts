@@ -20,7 +20,7 @@ async function login(email: string): Promise<string> {
   return body.accessToken;
 }
 
-describe('API e2e Track B', () => {
+describe('API e2e', () => {
   it('health responde ok', async () => {
     const response = await fetch(`${API}/health`);
     expect(response.status).toBe(200);

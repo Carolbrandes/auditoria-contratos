@@ -1,6 +1,6 @@
 # ARCHITECTURE.md
 
-Documento da Track A. Cabe em poucas páginas: topologia, modelo, custo e escala.
+Documento de arquitetura. Cabe em poucas páginas: topologia, modelo, custo e escala.
 
 ## Topologia GCP
 

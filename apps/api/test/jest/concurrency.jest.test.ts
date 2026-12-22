@@ -21,7 +21,7 @@ async function login(): Promise<string> {
   return body.accessToken;
 }
 
-describe('Track A — concorrência', () => {
+describe('Concorrência de decisão', () => {
   it('três aprovações paralelas: só uma fecha a exceção', async () => {
     const exceptionId = randomUUID();
     const client = new pg.Client({

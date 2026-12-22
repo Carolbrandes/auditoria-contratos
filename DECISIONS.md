@@ -12,7 +12,7 @@ O sistema tem três partes:
 
 A tela não decide preço, regional nem status. Ela só mostra o que a API devolveu.
 
-As cinco tabelas de origem seguem o dicionário do enunciado e não são alteradas pelo BFF. Datas ficam em `DD/MM/YYYY`. Aditivos ficam em `vl_aditivo_1` e `vl_aditivo_2`. Prorrogação sobrescreve `dt_prorrogacao_fim`. Suspensão e data de corte ficam em `ds_obs_juridica`. `vl_saldo_calculado` guarda só o saldo inicial.
+As cinco tabelas de origem seguem o dicionário do sistema legado e não são alteradas pelo BFF. Datas ficam em `DD/MM/YYYY`. Aditivos ficam em `vl_aditivo_1` e `vl_aditivo_2`. Prorrogação sobrescreve `dt_prorrogacao_fim`. Suspensão e data de corte ficam em `ds_obs_juridica`. `vl_saldo_calculado` guarda só o saldo inicial.
 
 A aplicação lê essa origem e monta `tb_contratos_consolidados`, com uma versão por intervalo. O cockpit cadastra, altera e exclui só nessa camada. Contrato que já tem LPU, medição, fatura, anexo ou exceção não é excluído.
 
@@ -31,7 +31,7 @@ Regras que o cálculo segue:
 - SLA usa o número original da medição, comparado com a meta de 98%. O sistema não arredonda e não regrava esse valor.
 - A IA não calcula dinheiro. Ela só escreve um rascunho em cima dos números que a API já fechou.
 
-No seed existem casos de borda para testar isso: suspensão (`CTR-SE-5500`), prorrogação sem novo teto (`CTR-SE-6620`) e rescisão com fatura residual (`CTR-SE-3301`).
+No seed existem casos de borda da demo: suspensão (`CTR-SE-5500`), prorrogação sem novo teto (`CTR-SE-6620`) e rescisão com fatura residual (`CTR-SE-3301`).
 
 ## Login e regional
 
@@ -96,7 +96,7 @@ Por isso o seed inicial só roda quando o banco está vazio (`npm run db:ensure`
 
 `npm run db:setup` continua sendo o reset completo da demo local.
 
-## Track A
+## Saldo, categoria e extração de GED
 
 Além do cockpit, a aplicação agora controla saldo, categoria e extração de GED.
 

@@ -1,10 +1,10 @@
-# Plataforma de auditoria contratual — Tracks A e B
+# Plataforma de auditoria contratual
 
 Cockpit full stack para auditoria de contratos por regional. O auditor entra, vê a fila de exceções da própria regional, abre o contrato, confere o cálculo e decide: aprovar ou rejeitar.
 
 A tela não calcula dinheiro e não escolhe regional. Quem faz isso é a API.
 
-A Track B entrega o cockpit e o BFF. A Track A acrescenta saldo auditável, motor por categoria, extração de GED com aprovação humana, suíte Jest e `ARCHITECTURE.md`.
+O cockpit e o BFF cobrem fila, cálculo, isolamento regional e decisão humana. A mesma aplicação também controla saldo auditável, motor por categoria, extração de GED com aprovação humana, suíte Jest e `ARCHITECTURE.md`.
 
 ## Como o sistema está montado
 
@@ -66,13 +66,13 @@ PostgreSQL
 **Testes**
 
 - Vitest (unitário e e2e da API)
-- Jest (bordas da Track A e concorrência)
+- Jest (bordas da origem e concorrência)
 - Playwright (e2e do cockpit)
 
 ## Pré-requisitos
 
 - Docker e Docker Compose
-- Node.js 20+ (para testes e para o modo local sem container da API/cockpit)
+- Node.js 20+ (para as suítes automatizadas e para o modo local sem container da API/cockpit)
 
 ## Como subir com Docker
 
@@ -171,7 +171,7 @@ Use `db:setup` para voltar a demo ao estado inicial. Use `db:ensure` nas subidas
 
 ```bash
 npm run test:unit      # unitários da API e do cockpit
-npm run test:jest      # Jest da Track A (bordas + concorrência; API no ar)
+npm run test:jest      # Jest (bordas da origem + concorrência; API no ar)
 npm run test:e2e:api   # e2e da API (precisa da API no ar)
 npm run test:e2e:web   # Playwright (precisa de API e cockpit no ar)
 npm run test           # unitários + Jest + e2e
@@ -179,7 +179,7 @@ npm run build
 npm run lint
 ```
 
-## Usuários de teste
+## Usuários da demo
 
 Senha de todos: `Auditor@123`
 
@@ -195,9 +195,9 @@ O auditor SUDESTE não enxerga `CTR-SU-1102`. Se tentar abrir esse contrato aute
 
 ## Contratos e casos da demo
 
-Datas da origem estão em `DD/MM/YYYY`. Depois da consolidação, o cockpit mostra ISO (`2025-08-15`).
+Datas da origem estão em `DD/MM/YYYY`. Depois da consolidação, o cockpit mostra `dd-mm-yyyy` (`15-08-2025`). A API e o filtro `type="date"` continuam em ISO.
 
-| Contrato | Regional | Caso para testar |
+| Contrato | Regional | Caso da demo |
 | --- | --- | --- |
 | `CTR-SE-8841` | SUDESTE | FO-12: LPU R$ 85,00 até junho e R$ 92,50 a partir de 01/07/2025. Em 15/08: calculado R$ 9.250,00, fatura R$ 9.800,00, estorno R$ 200,00, líquido R$ 9.600,00, divergência R$ 350,00. Em 10/04: LPU R$ 85,00 e SLA bruto 97,400% abaixo da meta de 98%. |
 | `CTR-SE-7710` | SUDESTE | Fatura `FAT-SE-9199` sem boletim: adiantamento de R$ 1.500,00. A tela abre sem erro 500. |
@@ -220,7 +220,7 @@ Tipos de exceção no seed: `DIVERGENCIA_PRECO`, `SLA_ABAIXO_META`, `DIVERGENCIA
 
 ### Origem (somente leitura para a API)
 
-As cinco tabelas seguem o dicionário do enunciado. O BFF não insere, não atualiza e não apaga essas linhas.
+As cinco tabelas seguem o dicionário do sistema legado. O BFF não insere, não atualiza e não apaga essas linhas.
 
 | Tabela | Conteúdo |
 | --- | --- |
@@ -523,7 +523,7 @@ O `.env` local não entra no Git.
 7. Entrar com `auditor.sul@audit.local` e confirmar que a fila SUDESTE não aparece.
 8. Em **Novo contrato**, cadastrar, clicar para alterar e tentar excluir um contrato do seed (deve recusar).
 
-## Track A no cockpit
+## Saldo, categoria e extração de GED
 
 No workspace do contrato aparecem a categoria, o saldo da competência e o painel **Extração de GED**. Extrair não altera a origem. O painel mostra os fatos lidos de cada anexo. Validar ou recusar só muda `tb_extracoes_ged`.
 

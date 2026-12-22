@@ -2,7 +2,7 @@
   "name": "contract-audit-platform",
   "private": true,
   "version": "1.0.0",
-  "description": "Tracks A e B — plataforma de auditoria contratual multi-tenant (Next.js + NestJS)",
+  "description": "Plataforma de auditoria contratual multi-tenant (Next.js + NestJS)",
   "workspaces": [
     "apps/api",
     "apps/web"

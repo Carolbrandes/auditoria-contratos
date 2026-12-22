@@ -1,11 +1,11 @@
--- As 5 tabelas de origem seguem o dicionário do enunciado e são somente leitura.
+-- As 5 tabelas de origem seguem o dicionário do sistema legado e são somente leitura.
 -- Datas de origem ficam em texto DD/MM/YYYY. O BFF normaliza antes de comparar.
 -- A camada da aplicação (consolidação, exceções, decisões, trilha) é o que o BFF escreve.
 -- Cadastro, alteração e exclusão de contrato acontecem só em tb_contratos_consolidados.
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
--- Base antiga usava outro dicionário. Troca uma vez, antes de criar o modelo do enunciado.
+-- Base antiga usava outro dicionário. Troca uma vez, antes de criar o modelo atual.
 DO $$
 BEGIN
   IF EXISTS (
@@ -185,7 +185,7 @@ CREATE INDEX IF NOT EXISTS ix_excecoes_regional_status
 CREATE INDEX IF NOT EXISTS ix_decisoes_excecao ON tb_decisoes_humanas (id_excecao);
 CREATE INDEX IF NOT EXISTS ix_audit_recurso ON tb_audit_trail (ds_recurso, id_recurso, dt_evento DESC);
 
--- Track A: saldo auditável e extração de GED com aprovação humana.
+-- Saldo auditável e extração de GED com aprovação humana.
 -- A origem continua somente leitura. Estas tabelas pertencem à aplicação.
 
 CREATE TABLE IF NOT EXISTS tb_saldos_contrato (
